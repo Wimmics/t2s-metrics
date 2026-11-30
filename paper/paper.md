@@ -10,18 +10,18 @@ authors:
   - name: Yousouf Taghzouti
     orcid: 0000-0003-4509-9537
     affiliation: 1
+  - name: Fabien Gandon
+    orcid: 0000-0003-0543-1232
+    affiliation: 3
   - name: Tao Jiang
     orcid: 0000-0002-5293-3916
     affiliation: 2
-  - name: Camille Juigne
+  - name: Camille Juigné
     orcid: 0000-0003-1157-9030
     affiliation: 3
   - name: Benjamin Navet
     orcid: 0009-0005-8523-0941
     affiliation: 1
-  - name: Fabien Gandon
-    orcid: 0000-0003-0543-1232
-    affiliation: 3
   - name: Franck Michel
     orcid: 0000-0001-9064-0463
     affiliation: 3
@@ -41,7 +41,9 @@ bibliography: paper.bib
 
 # Summary
 
-Text-to-SPARQL systems translate natural-language questions into SPARQL queries over knowledge graphs. Their evaluation is difficult because query quality has several dimensions: a generated query can be lexically different from a reference while being logically equivalent, or it can return the expected answers for the wrong reason. Conversely, a query can be structurally plausible but syntactically invalid, contain hallucinated IRIs, or return only part of the expected answer set.
+Text-to-SPARQL systems translate natural-language questions into SPARQL queries over knowledge graphs.
+Their evaluation is difficult because query quality has several dimensions: a generated query can be lexically different from a reference while being logically equivalent, or it can return the expected answers for the wrong reason.
+Conversely, a query can be structurally plausible but syntactically invalid, contain hallucinated IRIs, use hard-coded references as shortcuts or return a sub-set or super-set of the expected answer set.
 
 **t2s-metrics** is an open-source Python library for reproducible, multi-dimensional evaluation of Text-to-SPARQL and Knowledge Graph Question Answering (KGQA) systems. It reads evaluation cases from JSONL files, applies a configurable collection of metrics, optionally executes generated and reference queries against a knowledge graph, aggregates per-case results, and exports machine-readable reports. The package also provides a command-line interface, a Python API, a static dashboard, and rule-based filtering for diagnosing subsets of evaluation cases.
 
