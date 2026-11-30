@@ -115,7 +115,7 @@ The same workflow is available through the `t2s` command-line entry point. Resul
 
 ## Execution backends and reproducibility
 
-The RDFLib backend evaluates against a local RDF file and is useful for self-contained experiments. The endpoint backend supports remote SPARQL services, including deployments based on QLever, Corese, Fuseki, GraphDB, Virtuoso, and related servers. When execution is unavailable or too expensive, canonicalization-based metrics provide a repeatable lower-cost signal.
+The RDFLib backend evaluates against a local RDF file and is useful for self-contained experiments. The endpoint backend supports remote SPARQL services, including deployments based on QLever, Corese, Fuseki, GraphDB, Virtuoso, and related servers. When execution is unavailable or too expensive, canonicalization-based metrics provide a repeatable, lower-cost signal.
 
 ## Extending the library
 
