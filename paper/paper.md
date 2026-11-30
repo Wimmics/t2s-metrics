@@ -66,11 +66,11 @@ t2s-metrics complements rather than replaces those tools. It includes common lex
 
 # Software design
 
-As illustrated in \autoref{fig:architecture} t2s-metrics uses a pipeline architecture:
+As illustrated in \autoref{fig:architecture}, t2s-metrics uses a pipeline architecture:
 
 1. JSONL readers create evaluation cases containing an identifier, a reference query, a generated query, and ordering information.
 2. An evaluation engine supplies shared context and invokes the configured metric objects for each case.
-3. Optional execution backends evaluate queries against a local RDF graph or a remote SPARQL endpoint.
+3. Optional backends can be provided to execute queries against a local RDF graph or a remote SPARQL endpoint.
 4. Aggregators summarize per-case values, while exporters write JSON or Turtle results for downstream analysis and sharing.
 
 ![Architecture of t2s-metrics.\label{fig:architecture}](img/architecture.png){ width=75% }
