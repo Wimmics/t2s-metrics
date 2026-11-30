@@ -109,7 +109,7 @@ run_experiments.run(
 )
 ```
 
-The same workflow is available through the `t2s` command-line entry point. Results include per-case values and aggregate summaries, which makes the output suitable for notebooks, static dashboards, and automated experiment comparisons. t2s-metrics include a dashboard for visualising the results produced, as can be seen in \autoref{fig:dashboard}.
+The same workflow is available through the `t2s` command-line entry point. Results include per-case values and aggregate summaries, which makes the output suitable for notebooks, static dashboards, and automated experiment comparisons. t2s-metrics includes a dashboard for visualising the results produced, as can be seen in \autoref{fig:dashboard}.
 
 ![The t2s-metrics dashboard showing the results of the Text-to-SPARQL Challenge for the CK26 dataset.\label{fig:dashboard}](img/dashboard.jpeg){ width=75% }
 
