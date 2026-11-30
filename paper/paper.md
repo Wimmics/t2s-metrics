@@ -123,10 +123,12 @@ New metrics implement the common metric abstraction and can consume the shared e
 
 # Research impact statement
 
-T2S-Metrics targets researchers and practitioners working on text-to-SPARQL and question answering systems over knowledge graphs who need a rigorous, standardized, and multi-dimensional evaluation toolkit rather than ad-hoc scripts or fragmented metrics. By providing a unified library that decouples metric specifications from implementation details and supports a broad taxonomy. The suite lowers the entry cost for benchmarking models across diverse datasets and provides deep diagnostic insights into system behavior.
-The architectural design, evaluation framework, and empirical validations have been published in [@elmke2026] as well as in [@canonical_t2s2026].
+T2S-Metrics targets researchers and practitioners working on text-to-SPARQL and question answering systems over knowledge graphs who need a rigorous, standardized, and multi-dimensional evaluation toolkit rather than ad-hoc scripts or fragmented metrics. It provides a unified library that decouples metric specifications from implementation details and supports a broad taxonomy. The suite lowers the entry cost for benchmarking models across diverse datasets and provides deep diagnostic insights into system behavior.
+The architectural design, evaluation framework, and empirical validations have been reviewed and published in [@elmke2026] as well as in [@canonical_t2s2026].
 
 The library was used and recommended by multiple participants in the Text2SPARQL Challenge 2026 [@text2sparql2026], and was used by the authors in the [WikiKGQA Challenge](https://wikikgqa.org/) to flag problematic cases and report them to the organisers.
+
+> Fabien: T2S is called a library, a package, a toolkit and a suite... pick one and update the paper
 
 # Author contributions
 
