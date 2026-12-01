@@ -45,7 +45,7 @@ Text-to-SPARQL systems translate natural-language questions into SPARQL queries 
 Their evaluation is difficult because query quality has several dimensions: a generated query can be lexically different from a reference while being logically equivalent, or it can return the expected answers for the wrong reason.
 Conversely, a query can be structurally plausible but syntactically invalid, contain hallucinated IRIs, use hard-coded references as shortcuts or return a sub-set or super-set of the expected answer set.
 
-**T2S-Metrics** is an open-source Python library for reproducible, multi-dimensional evaluation of Text-to-SPARQL and Knowledge Graph Question Answering (KGQA) systems. It reads evaluation cases from JSONL files, applies a configurable collection of metrics, optionally executes generated and reference queries against a knowledge graph, aggregates per-case results, and exports machine-readable reports. The package also provides a command-line interface, a Python API, a static dashboard, and rule-based filtering for diagnosing subsets of evaluation cases.
+**T2S-Metrics** is an open-source Python library for reproducible, multi-dimensional evaluation of Text-to-SPARQL and Knowledge Graph Question Answering (KGQA) systems. It reads evaluation cases from JSONL files, applies a configurable collection of metrics, optionally executes generated and reference queries against a knowledge graph, aggregates per-case results, and exports machine-readable reports. The library also provides a command-line interface, a Python API, a static dashboard, and rule-based filtering for diagnosing subsets of evaluation cases.
 
 The library is available from [PyPI](https://pypi.org/project/t2s-metrics/), documented on [Read the Docs](https://t2s-metrics.readthedocs.io/en/latest/), and archived with DOI [10.5281/zenodo.19051440](https://doi.org/10.5281/zenodo.19051440). The source code and example datasets are hosted in the [GitHub repository](https://github.com/Wimmics/t2s-metrics). This [video](https://www.youtube.com/watch?v=ETmzMsnYEqY) provides a walk-through of the evaluation workflow, configuration options, and execution backends supported by the library.
 
@@ -58,11 +58,9 @@ These limitations make it difficult to compare systems across studies and to dia
 
 # State of the field
 
-Text-to-SPARQL evaluation lies between natural-language generation, program analysis, and information retrieval. Existing task repositories commonly implement a small set of task-specific metrics, while general information retrieval packages such as `pytrec_eval` and `ir-measures` provide mature ranking metrics [@pytrec_eval2018; @ir_measures2022]. These tools do not provide a SPARQL-aware case model, query parsing and normalization, graph execution backends, answer-set comparison, or URI-hallucination diagnostics.
+Text-to-SPARQL evaluation lies between natural-language generation, program analysis, and information retrieval. Existing task repositories commonly implement a small set of task-specific metrics, while general information retrieval libraries such as `pytrec_eval` and `ir-measures` provide mature ranking metrics [@pytrec_eval2018; @ir_measures2022]. These tools do not provide a SPARQL-aware case model, query parsing and normalization, graph execution backends, answer-set comparison, or URI-hallucination diagnostics.
 
-T2S-Metrics complements rather than replaces those tools. It includes common lexical metrics (BLEU, ROUGE, METEOR, token precision/recall/F1, cosine and edit-distance metrics), code-oriented comparison (CodeBLEU), and exact or structural query comparisons. It also includes execution-based metrics such as answer-set precision, recall, F1, QALD-style and SPINACH-style comparisons, query execution validity, and URI hallucination. Ranking metrics include MRR, nDCG, precision@k, and hit@k. An optional LLM-as-a-judge metric can provide a qualitative score and explanation through a local Ollama backend. The library also supports canonicalization-based comparisons. SP-BLEU and related metrics reduce sensitivity to variable naming, while QCan-based metrics canonicalize queries before applying string-based metrics [@canonical_t2s2026].
-
-> Fabien: NaiveCan is not mentioned here?
+T2S-Metrics complements rather than replaces those tools. It includes common lexical metrics (BLEU, ROUGE, METEOR, token precision/recall/F1, cosine and edit-distance metrics), code-oriented metric (CodeBLEU), and exact or structural query metrics. It also includes execution-based metrics such as answer-set precision, recall, F1, QALD-style and SPINACH-style metrics, query execution validity, and URI hallucination. Ranking metrics include MRR, nDCG, precision@k, and hit@k. An optional LLM-as-a-judge metric can provide a qualitative score and explanation through a local Ollama backend. The library also supports canonicalization-based metrics. SP-BLEU and NaiveCan metrics reduce sensitivity to superficial variations such as variable naming and comments, while QCan-based metrics canonicalize queries before applying string-based metrics [@canonical_t2s2026].
 
 # Software design
 
@@ -123,12 +121,10 @@ New metrics implement the common metric abstraction and can consume the shared e
 
 # Research impact statement
 
-T2S-Metrics targets researchers and practitioners working on text-to-SPARQL and question answering systems over knowledge graphs who need a rigorous, standardized, and multi-dimensional evaluation toolkit rather than ad-hoc scripts or fragmented metrics. It provides a unified library that decouples metric specifications from implementation details and supports a broad taxonomy. The suite lowers the entry cost for benchmarking models across diverse datasets and provides deep diagnostic insights into system behavior.
+T2S-Metrics targets researchers and practitioners working on text-to-SPARQL and question answering systems over knowledge graphs who need a rigorous, standardized, and multi-dimensional evaluation library rather than ad-hoc scripts or fragmented metrics. It provides a unified library that decouples metric specifications from implementation details and supports a broad taxonomy. The library lowers the entry cost for benchmarking models across diverse datasets and provides deep diagnostic insights into system behavior.
 The architectural design, evaluation framework, and empirical validations have been reviewed and published in [@elmke2026] as well as in [@canonical_t2s2026].
 
 The library was used and recommended by multiple participants in the Text2SPARQL Challenge 2026 [@text2sparql2026], and was used by the authors in the [WikiKGQA Challenge](https://wikikgqa.org/) to flag problematic cases and report them to the organisers.
-
-> Fabien: T2S is called a library, a package, a toolkit and a suite... pick one and update the paper
 
 # Author contributions
 
