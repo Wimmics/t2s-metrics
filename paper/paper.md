@@ -54,11 +54,11 @@ The library is available from [PyPI](https://pypi.org/project/t2s-metrics/), doc
 
 Evaluation practice for KGQA is fragmented. Studies often report one or two metrics, such as query exact match, BLEU, or answer-set F1, even though these metrics answer different questions [@elmke2026]. String-based metrics are cheap and reproducible, but penalize harmless changes in variable names, prefixes, and triple-pattern order. Execution metrics are closer to functional correctness, but require a stable knowledge graph or endpoint and can produce misleading matches when an incorrect query happens to return the same answers as the reference. Empty result sets and boolean queries are particularly important edge cases.
 
-These limitations make it difficult to compare systems across studies and to diagnose why a generation succeeds or fails. They also make evaluation pipelines hard to reproduce: metric implementations, query normalization, endpoint configuration, and aggregation scripts are frequently distributed across separate projects. T2S-Metrics addresses this gap by putting these operations behind one configurable interface. It is intended for researchers and developers who need to evaluate a single model, compare several systems, inspect failure cases, or run repeatable benchmark experiments.
+These limitations make it difficult to compare systems across studies and to diagnose why a generation succeeds or fails. They also make evaluation pipelines hard to reproduce: metric implementations, query normalization, endpoint configuration, and aggregation scripts are frequently distributed across separate projects. T2S-Metrics addresses this gap by putting these operations behind one configurable interface. It is intended for researchers and developers who need to evaluate and compare several systems, inspect failure cases, or run repeatable benchmark experiments.
 
 # State of the field
 
-Text-to-SPARQL evaluation lies between natural-language generation, program analysis, and information retrieval. Existing task repositories commonly implement a small set of task-specific metrics, while general information retrieval libraries such as `pytrec_eval` and `ir-measures` provide mature ranking metrics [@pytrec_eval2018; @ir_measures2022]. These tools do not provide a SPARQL-aware case model, query parsing and normalization, graph execution backends, answer-set comparison, or URI-hallucination diagnostics.
+Text-to-SPARQL evaluation sits at the intersection of natural-language generation, program analysis, and information retrieval. Existing evaluations of Text-to-SPARQL tasks typically rely on a narrow set of specific metrics. General information retrieval libraries such as `pytrec_eval` and `ir-measures` provide mature ranking metrics [@pytrec_eval2018; @ir_measures2022], but they do not offer a SPARQL-aware case model, query parsing and normalization, graph execution backends, answer-set comparison, or URI-hallucination diagnostics.
 
 T2S-Metrics complements rather than replaces those tools. It includes common lexical metrics (BLEU, ROUGE, METEOR, token precision/recall/F1, cosine and edit-distance metrics), code-oriented metric (CodeBLEU), and exact or structural query metrics. It also includes execution-based metrics such as answer-set precision, recall, F1, QALD-style and SPINACH-style metrics, query execution validity, and URI hallucination. Ranking metrics include MRR, nDCG, precision@k, and hit@k. An optional LLM-as-a-judge metric can provide a qualitative score and explanation through a local Ollama backend. The library also supports canonicalization-based metrics. SP-BLEU and NaiveCan metrics reduce sensitivity to superficial variations such as variable naming and comments, while QCan-based metrics canonicalize queries before applying string-based metrics [@canonical_t2s2026].
 
@@ -113,7 +113,7 @@ The same workflow is available through the `t2s` command-line entry point. Resul
 
 ## Execution backends and reproducibility
 
-The RDFLib backend evaluates against a local RDF file and is useful for self-contained experiments. The endpoint backend supports remote SPARQL services, including deployments based on QLever, Corese, Fuseki, GraphDB, Virtuoso, and related servers. When execution is unavailable or too expensive, canonicalization-based metrics provide a repeatable, lower-cost signal.
+The RDFLib backend evaluates against a local RDF file and is useful for self-contained experiments. The endpoint backend supports remote SPARQL services, including deployments based on QLever, Corese, Fuseki, GraphDB, Virtuoso, and other RDF triple-store servers. When execution is unavailable or too expensive, canonicalization-based metrics provide a repeatable, lower-cost signal.
 
 ## Extending the library
 
@@ -121,14 +121,14 @@ New metrics implement the common metric abstraction and can consume the shared e
 
 # Research impact statement
 
-T2S-Metrics targets researchers and practitioners working on text-to-SPARQL and question answering systems over knowledge graphs who need a rigorous, standardized, and multi-dimensional evaluation library rather than ad-hoc scripts or fragmented metrics. It provides a unified library that decouples metric specifications from implementation details and supports a broad taxonomy. The library lowers the entry cost for benchmarking models across diverse datasets and provides deep diagnostic insights into system behavior.
+T2S-Metrics targets researchers and practitioners working on text-to-SPARQL and question answering systems over knowledge graphs who need a rigorous, standardized, and multi-dimensional evaluation library rather than ad-hoc scripts or fragmented metrics. It provides a unified library that decouples metric specifications from implementation details. The library lowers the entry cost for benchmarking systems across diverse datasets and provides deep diagnostic insights into system behavior.
 The architectural design, evaluation framework, and empirical validations have been reviewed and published in [@elmke2026] as well as in [@canonical_t2s2026].
 
 The library was used and recommended by multiple participants in the Text2SPARQL Challenge 2026 [@text2sparql2026], and was used by the authors in the [WikiKGQA Challenge](https://wikikgqa.org/) to flag problematic cases and report them to the organisers.
 
 # Author contributions
 
-The authors jointly designed the library and its metric taxonomy. Yousouf was the main implementer. All of the authors reviewed and approved the final manuscript.
+The authors jointly designed the library and its metric taxonomy. Yousouf Taghzouti was the main implementer. All of the authors reviewed and approved the final manuscript.
 
 # AI usage disclosure
 
